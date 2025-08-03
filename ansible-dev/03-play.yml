@@ -1,0 +1,20 @@
+---
+- hosts: db
+  become: yes
+  ignore_errors: yes
+  gather_facts: no
+  vars:
+    pkg: apache2
+  vars_files: 
+      - vars.yml
+  tasks:
+    - name: Install apache
+      apt:
+        name: "{{ pkg }}"
+        state: present
+      when: ansible_processor_nproc == 4
+    - name: Create a file
+      file:
+        dest: "{{ file_path }}"
+        state: touch
+      when: 2 < 0

@@ -1,0 +1,20 @@
+---
+- hosts: db
+  become: yes
+  tasks:
+    - name: create a folders # /tmp/log, /tmp/deploy, /tmp/dev
+      file:
+        state: directory
+        name: "{{ item }}"
+      loop:
+        - /tmp/log
+        - /tmp/deploy
+        - /tmp/dev
+    - name: Install packages
+      package: 
+        state: present
+        name: "{{ item }}"
+      loop:
+        - git
+        - wget
+        - unzip

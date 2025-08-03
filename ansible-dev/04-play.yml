@@ -1,0 +1,25 @@
+---
+- hosts: ws
+  become: yes
+  ignore_errors: yes
+  gather_facts: no
+  vars: 
+      l_name: Jules
+  tasks:
+    - name: check uptime
+      command: uptime
+      register: mem_output
+    - name: display memory output
+      debug: 
+        var: mem_output.stdout
+    - name: Display vars
+      debug:
+        var: l_name
+    - name: Debug module
+      debug:
+        msg: "Hello from my playbook"
+    - name: create file
+      file: 
+        path: /tmp/test
+        state: touch
+      register: file_output
